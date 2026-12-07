@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title><![CDATA[The Example Show & Friends]]></title>
+  <link>https://example.com/show</link>
+  <description><![CDATA[<p>A show about <b>examples</b>.</p>]]></description>
+  <itunes:author>Example Host</itunes:author>
+  <itunes:image href="https://example.com/cover.jpg"/>
+  <item>
+    <title><![CDATA[Episode 3: The &amp; One]]></title>
+    <guid isPermaLink="false">ep-3</guid>
+    <pubDate>Fri, 06 Nov 2026 10:00:00 +0000</pubDate>
+    <enclosure url="https://cdn.example.com/ep3.mp3" type="audio/mpeg" length="12345678"/>
+    <itunes:duration>1:02:03</itunes:duration>
+    <itunes:episode>3</itunes:episode>
+    <itunes:image href="https://example.com/ep3.jpg"/>
+    <description>Third &#8217; episode &#x26; more</description>
+  </item>
+  <item>
+    <title>Episode 2</title>
+    <guid>https://example.com/ep2</guid>
+    <pubDate>Thu, 05 Nov 2026 10:00:00 +0000</pubDate>
+    <enclosure url='https://cdn.example.com/ep2.mp3' type='audio/mpeg' length='2222'></enclosure>
+    <itunes:duration>12:34</itunes:duration>
+    <itunes:summary>Second episode</itunes:summary>
+  </item>
+  <item>
+    <title>Episode 1</title>
+    <pubDate>Wed, 04 Nov 2026 10:00:00 +0000</pubDate>
+    <enclosure url="https://cdn.example.com/ep1.mp3" type="audio/mpeg" length="1111"/>
+    <itunes:duration>3600</itunes:duration>
+    <content:encoded><![CDATA[<p>First <a href="x">episode</a></p>]]></content:encoded>
+  </item>
+</channel>
+</rss>

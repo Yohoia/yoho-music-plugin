@@ -1,0 +1,6 @@
+{
+  "name": "mygo-music-overcast",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/" }
+}

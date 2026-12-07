@@ -1,0 +1,36 @@
+{
+  "id": "yoho-overcast",
+  "name": "Overcast",
+  "version": "0.1.0",
+  "minAppVersion": "0.1.8",
+  "main": "index.js",
+  "playback": "stream",
+  "permissions": {
+    "network": [
+      "*"
+    ]
+  },
+  "navigation": [
+    {
+      "builtin": "home"
+    },
+    {
+      "title": "Latest episodes",
+      "page": "latest",
+      "icon": "calendar"
+    },
+    {
+      "builtin": "shows",
+      "title": "Subscriptions"
+    },
+    {
+      "builtin": "liked",
+      "title": "Liked episodes"
+    },
+    {
+      "title": "History",
+      "page": "history",
+      "icon": "playlist"
+    }
+  ]
+}

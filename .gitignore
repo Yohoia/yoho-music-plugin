@@ -1,0 +1,10 @@
+# Archives built by scripts/build-registry.mjs: published as Release assets,
+# never committed. The leading slash keeps a plugin's own dist/ in the repo.
+/dist/
+
+# macOS
+.DS_Store
+
+# Tooling leftovers
+node_modules/
+*.log

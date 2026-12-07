@@ -1,0 +1,87 @@
+{
+  "id": "yoho-kuwo",
+  "name": "Kuwo Music",
+  "version": "1.4.1",
+  "minAppVersion": "0.1.20",
+  "main": "index.js",
+  "playback": "stream",
+  "permissions": {
+    "network": [
+      "www.kuwo.cn",
+      "wapi.kuwo.cn",
+      "search.kuwo.cn",
+      "antiserver.kuwo.cn",
+      "hotword.kuwo.cn",
+      "m.kuwo.cn",
+      "*.kuwo.cn",
+      "*.kwcdn.kuwo.cn"
+    ]
+  },
+  "settings": [
+    {
+      "key": "cookie",
+      "label": "Cookie",
+      "type": "password",
+      "help": "扫码登录失败时，把浏览器里 www.kuwo.cn 的 Cookie 粘到这里（要含 userid）"
+    },
+    {
+      "key": "format",
+      "label": "Fallback format",
+      "help": "The web play url is MP3. When Kuwo refuses it, the plugin asks the anti server for MP3, or for AAC if you pick it here.",
+      "type": "select",
+      "options": [
+        {
+          "value": "mp3",
+          "label": "MP3"
+        },
+        {
+          "value": "aac",
+          "label": "AAC"
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "builtin": "home",
+      "title": "Recommend"
+    },
+    {
+      "title": "Audiobooks",
+      "page": "books",
+      "icon": "podcast"
+    },
+    {
+      "builtin": "stations",
+      "title": "Radio"
+    },
+    {
+      "title": "Rankings",
+      "page": "ranks",
+      "icon": "chart"
+    },
+    {
+      "title": "More",
+      "page": "more",
+      "icon": "search"
+    },
+    {
+      "builtin": "liked",
+      "title": "My likes"
+    },
+    {
+      "builtin": "savedAlbums",
+      "title": "Saved albums"
+    },
+    {
+      "title": "My playlists",
+      "page": "lists",
+      "icon": "playlist"
+    },
+    {
+      "title": "Recently played",
+      "page": "recent",
+      "icon": "heart"
+    }
+  ]
+}

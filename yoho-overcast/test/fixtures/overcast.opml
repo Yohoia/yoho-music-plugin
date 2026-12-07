@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="1.0">
+  <head><title>Overcast Podcast Subscriptions</title></head>
+  <body>
+    <outline text="playlists">
+      <outline text="All Episodes" type="podcast-playlist" smart="1" sorting="chronological-desc" />
+    </outline>
+    <outline text="feeds">
+      <outline text="Alpha Show" type="rss" xmlUrl="https://feeds.example.com/alpha?a=1&amp;b=2" htmlUrl="https://alpha.example.com" title="Alpha Show" overcastId="1" subscribed="1" />
+      <outline text="Beta &amp; Co" type="rss" xmlUrl="http://beta.example.com/rss/" title="Beta &amp; Co" overcastId="2" subscribed="1" />
+      <outline text="Gamma" type="rss" xmlUrl="https://www.gamma.example.com/feed" overcastId="3" subscribed="1" />
+      <outline type="rss" xmlUrl="https://delta.example.com/feed.xml" title="Delta Title Only" overcastId="4" subscribed="1" />
+    </outline>
+  </body>
+</opml>

@@ -1,0 +1,16 @@
+{
+  "name": "mygo-music-tingbook",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check index.js",
+    "test": "node --experimental-vm-modules tests/manifest.mjs && node --experimental-vm-modules tests/pages.mjs && node --experimental-vm-modules tests/stream.mjs && node --experimental-vm-modules tests/login.mjs && node --experimental-vm-modules tests/shelf.mjs",
+    "test:live": "node --experimental-vm-modules tests/live.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "天方听书（tingbook.com）插件 for MyGo Music"
+}

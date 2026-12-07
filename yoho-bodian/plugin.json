@@ -1,0 +1,63 @@
+{
+  "id": "yoho-bodian",
+  "name": "Bodian Music",
+  "version": "0.3.3",
+  "minAppVersion": "0.1.17",
+  "main": "index.js",
+  "playback": "stream",
+  "permissions": {
+    "network": [
+      "bd-api.kuwo.cn",
+      "mlyric.kuwo.cn"
+    ]
+  },
+  "settings": [
+    {
+      "key": "quality",
+      "label": "Quality Override",
+      "help": "standard, high or lossless. Leave empty to follow the player."
+    }
+  ],
+  "navigation": [
+    {
+      "title": "Discover",
+      "builtin": "home",
+      "icon": "home"
+    },
+    {
+      "title": "Radio",
+      "builtin": "stations",
+      "icon": "radio"
+    },
+    {
+      "title": "Charts",
+      "page": "charts",
+      "icon": "chart"
+    },
+    {
+      "title": "Playlist Square",
+      "page": "square",
+      "icon": "playlist"
+    },
+    {
+      "title": "Music Calendar",
+      "page": "calendar",
+      "icon": "calendar"
+    },
+    {
+      "title": "Topics",
+      "page": "topics",
+      "icon": "podcast"
+    },
+    {
+      "title": "Listening Stats",
+      "page": "stats",
+      "icon": "artist"
+    },
+    {
+      "title": "Liked Songs",
+      "builtin": "liked",
+      "icon": "heart"
+    }
+  ]
+}

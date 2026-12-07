@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<rss version="2.0">
+<channel>
+  <title>Plain Feed</title>
+  <description>No itunes tags here</description>
+  <managingEditor>editor@example.com (Plain Editor)</managingEditor>
+  <image><url>https://plain.example.com/logo.png</url><title>Plain Feed</title></image>
+  <item>
+    <title>A blog post</title>
+    <guid>post-1</guid>
+    <description>No audio</description>
+  </item>
+  <item>
+    <title>Audio one</title>
+    <guid>audio-1</guid>
+    <enclosure url="https://plain.example.com/one.MP3" length="10"/>
+  </item>
+  <item>
+    <title>Audio two</title>
+    <guid>audio-2</guid>
+    <enclosure url="https://plain.example.com/two" type="audio/ogg" length="20"/>
+  </item>
+</channel>
+</rss>

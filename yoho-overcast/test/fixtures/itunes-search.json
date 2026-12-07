@@ -1,0 +1,5 @@
+{"resultCount":3,"results":[
+ {"collectionId":101,"collectionName":"Alpha Show","artistName":"Alpha Host","feedUrl":"https://feeds.example.com/alpha","artworkUrl600":"https://img.example.com/alpha600.jpg","artworkUrl100":"https://img.example.com/alpha100.jpg","trackCount":120,"primaryGenreName":"Technology"},
+ {"collectionId":102,"collectionName":"Beta & Co","artistName":"Beta","feedUrl":"https://beta.example.com/rss","artworkUrl600":"https://img.example.com/beta600.jpg","trackCount":5},
+ {"collectionId":103,"collectionName":"No Feed","artistName":"Nobody","artworkUrl600":"https://img.example.com/nofeed.jpg"}
+]}

@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "releaseTag": "plugins-v1",
+  "updatedAt": "2026-12-07T16:15:38.017Z",
+  "plugins": [
+    {
+      "id": "yoho-netease",
+      "name": "网易云音乐",
+      "version": "0.1.14",
+      "description": "网易云音乐音源连接器",
+      "category": "domestic",
+      "minAppVersion": "0.1.21",
+      "license": "AGPL-3.0-only",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-netease-v0.1.14.zip",
+      "sha256": "8a6606c2f9bac17f18ac299a6364e81f0e8e89339afd47efab465b2f6b54437d",
+      "size": 48196,
+      "permissions": {
+        "network": [
+          "music.163.com",
+          "interfacepc.music.163.com"
+        ]
+      },
+      "navigationCount": 5
+    },
+    {
+      "id": "yoho-qqmusic",
+      "name": "QQ Music",
+      "version": "0.3.0",
+      "description": "QQ 音乐音源连接器",
+      "category": "domestic",
+      "minAppVersion": "0.1.8",
+      "license": "AGPL-3.0-only",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-qqmusic-v0.3.0.zip",
+      "sha256": "6d2d5e37e49fddbd90849e348a5f6cc27792209b0e43a643e2f5e44f2fbf5084",
+      "size": 215080,
+      "permissions": {
+        "network": [
+          "u.y.qq.com",
+          "c.y.qq.com",
+          "c6.y.qq.com",
+          "y.qq.com",
+          "xui.ptlogin2.qq.com",
+          "ssl.ptlogin2.graph.qq.com",
+          "graph.qq.com",
+          "api.tencentmusic.com",
+          "open.weixin.qq.com",
+          "lp.open.weixin.qq.com"
+        ]
+      },
+      "navigationCount": 6
+    },
+    {
+      "id": "yoho-bilibili",
+      "name": "Bilibili",
+      "version": "0.5.0",
+      "description": "哔哩哔哩音频与播客连接器",
+      "category": "domestic",
+      "minAppVersion": "0.1.21",
+      "license": "MIT",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-bilibili-v0.5.0.zip",
+      "sha256": "0f371ffa4220b35b25f6cedcce4d043df7b97b33a95ccdcb7dd0e131e19bbacd",
+      "size": 49071,
+      "permissions": {
+        "network": [
+          "api.bilibili.com",
+          "passport.bilibili.com",
+          "s.search.bilibili.com",
+          "b23.tv",
+          "bili2233.cn",
+          "*.bilivideo.com",
+          "*.bilivideo.cn",
+          "*.hdslb.com",
+          "aisubtitle.hdslb.com"
+        ],
+        "process": [
+          "ffmpeg",
+          "/opt/homebrew/bin/ffmpeg",
+          "/usr/local/bin/ffmpeg"
+        ]
+      },
+      "navigationCount": 6
+    },
+    {
+      "id": "yoho-kugou",
+      "name": "Kugou Concept",
+      "version": "1.6.0",
+      "description": "酷狗音乐音源连接器",
+      "category": "domestic",
+      "minAppVersion": "0.1.20",
+      "license": "MIT",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-kugou-v1.6.0.zip",
+      "sha256": "7beab96d6fff7d25dee0aa204a0e8d13179ede09c0a5091439e6eb46953a460f",
+      "size": 38685,
+      "permissions": {
+        "network": [
+          "gateway.kugou.com",
+          "openapi.kugou.com",
+          "login-user.kugou.com",
+          "lyrics.kugou.com",
+          "krcs.kugou.com",
+          "kugouvip.kugou.com",
+          "userservice.kugou.com",
+          "mcloudservice.kugou.com",
+          "listenservice.kugou.com"
+        ]
+      },
+      "navigationCount": 9
+    },
+    {
+      "id": "yoho-bodian",
+      "name": "Bodian Music",
+      "version": "0.3.3",
+      "description": "波点音乐音源连接器",
+      "category": "domestic",
+      "minAppVersion": "0.1.17",
+      "license": "MIT",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-bodian-v0.3.3.zip",
+      "sha256": "94beb3811e4b67dc109701ee4d073bda1b55bd80ba7c0c9f3b81f00e3d742ec1",
+      "size": 43041,
+      "permissions": {
+        "network": [
+          "bd-api.kuwo.cn",
+          "mlyric.kuwo.cn"
+        ]
+      },
+      "navigationCount": 8
+    },
+    {
+      "id": "yoho-kuwo",
+      "name": "Kuwo Music",
+      "version": "1.4.1",
+      "description": "酷我音乐音源连接器",
+      "category": "domestic",
+      "minAppVersion": "0.1.20",
+      "license": "Proprietary",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-kuwo-v1.4.1.zip",
+      "sha256": "672c29680961b7e4503247237b5d80d3c5cc3e1d76db6f8b5ef16e4d29dcaf0c",
+      "size": 31397,
+      "permissions": {
+        "network": [
+          "www.kuwo.cn",
+          "wapi.kuwo.cn",
+          "search.kuwo.cn",
+          "antiserver.kuwo.cn",
+          "hotword.kuwo.cn",
+          "m.kuwo.cn",
+          "*.kuwo.cn",
+          "*.kwcdn.kuwo.cn"
+        ]
+      },
+      "navigationCount": 9
+    },
+    {
+      "id": "yoho-migu",
+      "name": "Migu Music",
+      "version": "0.2.4",
+      "description": "咪咕音乐音源连接器",
+      "category": "domestic",
+      "minAppVersion": "0.1.21",
+      "license": "Proprietary",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-migu-v0.2.4.zip",
+      "sha256": "10da238b91f27ace4414ca40ecabb5d80b0cbeef9810e239854471545ca3b56e",
+      "size": 109470,
+      "permissions": {
+        "network": [
+          "music.migu.cn",
+          "passport.migu.cn",
+          "app.c.nf.migu.cn",
+          "app.u.nf.migu.cn",
+          "c.musicapp.migu.cn",
+          "d.musicapp.migu.cn"
+        ],
+        "requestHeaders": [
+          {
+            "hosts": [
+              "d.musicapp.migu.cn"
+            ],
+            "kinds": [
+              "image"
+            ],
+            "headers": {
+              "referer": "https://music.migu.cn/"
+            }
+          }
+        ]
+      },
+      "navigationCount": 7
+    },
+    {
+      "id": "yoho-qianqian",
+      "name": "Qianqian Music",
+      "version": "1.0.0",
+      "description": "千千音乐音源连接器",
+      "category": "domestic",
+      "minAppVersion": "0.1.20",
+      "license": "Proprietary",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-qianqian-v1.0.0.zip",
+      "sha256": "ad0ba8ef04d5984af9a2a5471f0643493417117f47530668b6b85f8ecf80f951",
+      "size": 11323,
+      "permissions": {
+        "network": [
+          "api-qianqian.91q.com",
+          "api-qianqian.taihe.com",
+          "music.91q.com",
+          "*.91q.com",
+          "img01.dmhmusic.com",
+          "audio04.dmhmusic.com",
+          "*.dmhmusic.com"
+        ]
+      },
+      "navigationCount": 7
+    },
+    {
+      "id": "yoho-youtube-music",
+      "name": "YouTube Music",
+      "version": "0.1.1",
+      "description": "YouTube Music 音源连接器",
+      "category": "global",
+      "minAppVersion": "0.1.8",
+      "license": "Proprietary",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-youtube-music-v0.1.1.zip",
+      "sha256": "d23b8bdfe382597820d90c61bb6d0fa655216897c96a0d4a604c673f157f16cc",
+      "size": 16132,
+      "permissions": {
+        "network": [
+          "music.youtube.com",
+          "s.youtube.com",
+          "api.betterlyrics.org"
+        ],
+        "process": [
+          "ffmpeg",
+          "yt-dlp",
+          "deno",
+          "node",
+          "bun",
+          "/opt/homebrew/bin/ffmpeg",
+          "/opt/homebrew/bin/yt-dlp",
+          "/opt/homebrew/bin/deno",
+          "/opt/homebrew/bin/node",
+          "/opt/homebrew/bin/bun",
+          "/usr/local/bin/ffmpeg",
+          "/usr/local/bin/yt-dlp",
+          "/usr/local/bin/deno",
+          "/usr/local/bin/node",
+          "/usr/local/bin/bun"
+        ]
+      },
+      "navigationCount": 5
+    },
+    {
+      "id": "yoho-spotify",
+      "name": "Spotify",
+      "version": "0.1.0",
+      "description": "Spotify 音源连接器（借 YouTube 音源播放）",
+      "category": "global",
+      "minAppVersion": "0.1.8",
+      "license": "AGPL-3.0-only",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-spotify-v0.1.0.zip",
+      "sha256": "033aaea463034cbc54a35fbe451beb6f17b6307272f1bf15f09417fb2c59bc2e",
+      "size": 70554,
+      "permissions": {
+        "network": [
+          "open.spotify.com",
+          "api-partner.spotify.com",
+          "spclient.wg.spotify.com",
+          "clienttoken.spotify.com",
+          "gist.githubusercontent.com",
+          "music.youtube.com",
+          "youtube.com",
+          "www.youtube.com",
+          "lrclib.net",
+          "music.163.com"
+        ],
+        "process": [
+          "ffmpeg",
+          "yt-dlp",
+          "deno",
+          "node",
+          "bun",
+          "/opt/homebrew/bin/ffmpeg",
+          "/opt/homebrew/bin/yt-dlp",
+          "/opt/homebrew/bin/deno",
+          "/opt/homebrew/bin/node",
+          "/opt/homebrew/bin/bun",
+          "/usr/local/bin/ffmpeg",
+          "/usr/local/bin/yt-dlp",
+          "/usr/local/bin/deno",
+          "/usr/local/bin/node",
+          "/usr/local/bin/bun"
+        ]
+      },
+      "navigationCount": 7
+    },
+    {
+      "id": "yoho-xiaoyuzhou",
+      "name": "小宇宙",
+      "version": "0.1.1",
+      "description": "小宇宙播客连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.8",
+      "license": "MIT",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-xiaoyuzhou-v0.1.1.zip",
+      "sha256": "743a4613f570ba32e666f69d949fedea3960aeaf8778752da8d386001519f997",
+      "size": 15863,
+      "permissions": {
+        "network": [
+          "api.xiaoyuzhoufm.com",
+          "web-api.xiaoyuzhoufm.com",
+          "media.xyzcdn.net",
+          "image.xyzcdn.net",
+          "xyzfm.link"
+        ]
+      },
+      "navigationCount": 6
+    },
+    {
+      "id": "yoho-ximalaya",
+      "name": "喜马拉雅",
+      "version": "0.1.4",
+      "description": "喜马拉雅音频与播客连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.20",
+      "license": "AGPL-3.0-only",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-ximalaya-v0.1.4.zip",
+      "sha256": "c627a9094bdb5407f20587ba0459c3887b4214be7fef09bac4ec76473eee8f1f",
+      "size": 60418,
+      "permissions": {
+        "network": [
+          "www.ximalaya.com",
+          "passport.ximalaya.com",
+          "*.xmcdn.com"
+        ]
+      },
+      "navigationCount": 5
+    },
+    {
+      "id": "yoho-qingting",
+      "name": "蜻蜓FM",
+      "version": "1.7.0",
+      "description": "蜻蜓 FM 广播与播客连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.8",
+      "license": "Proprietary",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-qingting-v1.7.0.zip",
+      "sha256": "c425a8663964fff2c568194ad396af41179cb65782028cc2703902294a25c593",
+      "size": 21141,
+      "permissions": {
+        "network": [
+          "webapi.qingting.fm",
+          "api2.qingting.fm",
+          "audio.qtfm.cn",
+          "lhttp-hw.qtfm.cn",
+          "*.qtfm.cn",
+          "user.qtfm.cn"
+        ],
+        "process": [
+          "ffmpeg",
+          "ffmpeg.exe",
+          "/opt/homebrew/bin/ffmpeg",
+          "/usr/local/bin/ffmpeg",
+          "/usr/bin/ffmpeg",
+          "/snap/bin/ffmpeg",
+          "C:\\ffmpeg\\bin\\ffmpeg.exe",
+          "C:\\Program Files\\ffmpeg\\bin\\ffmpeg.exe"
+        ]
+      },
+      "navigationCount": 6
+    },
+    {
+      "id": "yoho-missevan",
+      "name": "猫耳FM",
+      "version": "1.1.1",
+      "description": "猫耳 FM 音频与声剧连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.20",
+      "license": "Proprietary",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-missevan-v1.1.1.zip",
+      "sha256": "cd7a801b03e2f209564150a3e4945794f2c9d72953ea1aab659f33dab476d3b9",
+      "size": 11289,
+      "permissions": {
+        "network": [
+          "www.missevan.com",
+          "*.maoercdn.com",
+          "search.qtfm.cn",
+          "webapi.qtfm.cn",
+          "m.qtfm.cn",
+          "audio.qtfm.cn",
+          "pic.qtfm.cn"
+        ]
+      },
+      "navigationCount": 6
+    },
+    {
+      "id": "yoho-tingbook",
+      "name": "天方听书",
+      "version": "1.2.0",
+      "description": "天方听书有声书连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.20",
+      "license": "MIT",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-tingbook-v1.2.0.zip",
+      "sha256": "922d57e8f12c47dd65e4752a5a96a0f6a0d10287dcb7da8d8658657d2b520530",
+      "size": 28708,
+      "permissions": {
+        "network": [
+          "www.tingbook.com",
+          "*.tingbook.com",
+          "*.yuewen.com",
+          "*.myqcloud.com"
+        ]
+      },
+      "navigationCount": 5
+    },
+    {
+      "id": "yoho-lrts",
+      "name": "懒人听书",
+      "version": "1.2.0",
+      "description": "懒人听书有声书连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.20",
+      "license": "Proprietary",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-lrts-v1.2.0.zip",
+      "sha256": "fb1738a0ea68c7d6ffc54a380fb744e47e3b5f37a1e7648f1bcf2eeb54ea8fa9",
+      "size": 416409,
+      "permissions": {
+        "network": [
+          "www.lanrentingshu.com",
+          "lanrentingshu.com",
+          "open.weixin.qq.com",
+          "long.open.weixin.qq.com",
+          "bookpic.lrts.me",
+          "*.lrts.me",
+          "*.xmcdn.com",
+          "*.lazyaudio.com",
+          "*.lrts.com",
+          "*.mting.info"
+        ]
+      },
+      "navigationCount": 12
+    },
+    {
+      "id": "yoho-overcast",
+      "name": "Overcast",
+      "version": "0.1.0",
+      "description": "Overcast 播客连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.8",
+      "license": "MIT",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-overcast-v0.1.0.zip",
+      "sha256": "9f6d1e9606814783d68a429e204267413d8d10402fd31f168112c1d890705c33",
+      "size": 38881,
+      "permissions": {
+        "network": [
+          "*"
+        ]
+      },
+      "navigationCount": 5
+    },
+    {
+      "id": "yoho-pocketcasts",
+      "name": "Pocket Casts",
+      "version": "0.1.2",
+      "description": "Pocket Casts 播客连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.21",
+      "license": "MIT",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-pocketcasts-v0.1.2.zip",
+      "sha256": "61da949d12627e5311739460b7fd5b1ab64cae905d24b3aae857e74c8323b951",
+      "size": 979071,
+      "permissions": {
+        "network": [
+          "api.pocketcasts.com",
+          "podcast-api.pocketcasts.com",
+          "lists.pocketcasts.com",
+          "pocketcasts.com",
+          "play.pocketcasts.com",
+          "static.pocketcasts.com",
+          "podcasts.pocketcasts.com",
+          "www.gravatar.com"
+        ],
+        "process": [
+          "ffmpeg",
+          "/opt/homebrew/bin/ffmpeg",
+          "/usr/local/bin/ffmpeg"
+        ]
+      },
+      "navigationCount": 6
+    },
+    {
+      "id": "yoho-radio",
+      "name": "RoamDial 电台",
+      "version": "0.1.0",
+      "description": "RoamDial 网络电台连接器",
+      "category": "podcast",
+      "minAppVersion": "0.1.8",
+      "license": "Proprietary",
+      "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-radio-v0.1.0.zip",
+      "sha256": "2165fbf7e7f322b9bfb262ded8d2007e0f4bb79a436fb9c3dd2997c5cda388cb",
+      "size": 3763840,
+      "permissions": {
+        "network": [
+          "roamdial.com"
+        ]
+      },
+      "navigationCount": 4
+    }
+  ]
+}
