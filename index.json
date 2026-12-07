@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "releaseTag": "plugins-v1",
-  "updatedAt": "2026-12-07T16:15:38.017Z",
+  "updatedAt": "2026-12-07T16:19:14.014Z",
   "plugins": [
     {
       "id": "yoho-netease",
@@ -12,7 +12,7 @@
       "minAppVersion": "0.1.21",
       "license": "AGPL-3.0-only",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-netease-v0.1.14.zip",
-      "sha256": "8a6606c2f9bac17f18ac299a6364e81f0e8e89339afd47efab465b2f6b54437d",
+      "sha256": "52728512b04901f8e3e415a551dcf7a0d645372fe9fbddac3806dca30598371c",
       "size": 48196,
       "permissions": {
         "network": [
@@ -31,7 +31,7 @@
       "minAppVersion": "0.1.8",
       "license": "AGPL-3.0-only",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-qqmusic-v0.3.0.zip",
-      "sha256": "6d2d5e37e49fddbd90849e348a5f6cc27792209b0e43a643e2f5e44f2fbf5084",
+      "sha256": "cf331f94a17754b0516aa3944faef15b79c72ae716491e22112d2d944b8ee338",
       "size": 215080,
       "permissions": {
         "network": [
@@ -58,7 +58,7 @@
       "minAppVersion": "0.1.21",
       "license": "MIT",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-bilibili-v0.5.0.zip",
-      "sha256": "0f371ffa4220b35b25f6cedcce4d043df7b97b33a95ccdcb7dd0e131e19bbacd",
+      "sha256": "0da3e5d0060d2eb7563efd8ba4385d32eca4d2851a9b83321f8788bcb60df15a",
       "size": 49071,
       "permissions": {
         "network": [
@@ -89,7 +89,7 @@
       "minAppVersion": "0.1.20",
       "license": "MIT",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-kugou-v1.6.0.zip",
-      "sha256": "7beab96d6fff7d25dee0aa204a0e8d13179ede09c0a5091439e6eb46953a460f",
+      "sha256": "91e13db6c48aa9c9bbb4eca652c3f1bf15430065ad211b41416e4518652e8edd",
       "size": 38685,
       "permissions": {
         "network": [
@@ -115,7 +115,7 @@
       "minAppVersion": "0.1.17",
       "license": "MIT",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-bodian-v0.3.3.zip",
-      "sha256": "94beb3811e4b67dc109701ee4d073bda1b55bd80ba7c0c9f3b81f00e3d742ec1",
+      "sha256": "f45385dbb679db1f6f4cc91e3d0248efc925e48522b59327bb9f82a3641b4cfd",
       "size": 43041,
       "permissions": {
         "network": [
@@ -134,7 +134,7 @@
       "minAppVersion": "0.1.20",
       "license": "Proprietary",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-kuwo-v1.4.1.zip",
-      "sha256": "672c29680961b7e4503247237b5d80d3c5cc3e1d76db6f8b5ef16e4d29dcaf0c",
+      "sha256": "7b13af754c8108e7efb69e485be490c959627aacec61049745819fbc6d61897a",
       "size": 31397,
       "permissions": {
         "network": [
@@ -159,7 +159,7 @@
       "minAppVersion": "0.1.21",
       "license": "Proprietary",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-migu-v0.2.4.zip",
-      "sha256": "10da238b91f27ace4414ca40ecabb5d80b0cbeef9810e239854471545ca3b56e",
+      "sha256": "40290aa546e14fd1eecebbfa5ff51c271da7bbe54766c5fd917a8c499fc35dcb",
       "size": 109470,
       "permissions": {
         "network": [
@@ -195,7 +195,7 @@
       "minAppVersion": "0.1.20",
       "license": "Proprietary",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-qianqian-v1.0.0.zip",
-      "sha256": "ad0ba8ef04d5984af9a2a5471f0643493417117f47530668b6b85f8ecf80f951",
+      "sha256": "5ac4d617dc81c37898f25bd58d9621efac2ea5e3f86acf81b8bd92c7f3435ab1",
       "size": 11323,
       "permissions": {
         "network": [
@@ -219,7 +219,7 @@
       "minAppVersion": "0.1.8",
       "license": "Proprietary",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-youtube-music-v0.1.1.zip",
-      "sha256": "d23b8bdfe382597820d90c61bb6d0fa655216897c96a0d4a604c673f157f16cc",
+      "sha256": "69cd27d93b5aa620f1cb21c18ecb0d8e977347aef585b140e2f5e49251fc302e",
       "size": 16132,
       "permissions": {
         "network": [
@@ -256,7 +256,7 @@
       "minAppVersion": "0.1.8",
       "license": "AGPL-3.0-only",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-spotify-v0.1.0.zip",
-      "sha256": "033aaea463034cbc54a35fbe451beb6f17b6307272f1bf15f09417fb2c59bc2e",
+      "sha256": "a3940a1e23788a6018c053d319889cb2ac7725b9e28ace96c4183488088d05f6",
       "size": 70554,
       "permissions": {
         "network": [
@@ -300,7 +300,7 @@
       "minAppVersion": "0.1.8",
       "license": "MIT",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-xiaoyuzhou-v0.1.1.zip",
-      "sha256": "743a4613f570ba32e666f69d949fedea3960aeaf8778752da8d386001519f997",
+      "sha256": "ba84fe39312e7892731758826f6264db47255e8884cf1fed5546e5e0bd34779f",
       "size": 15863,
       "permissions": {
         "network": [
@@ -322,7 +322,7 @@
       "minAppVersion": "0.1.20",
       "license": "AGPL-3.0-only",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-ximalaya-v0.1.4.zip",
-      "sha256": "c627a9094bdb5407f20587ba0459c3887b4214be7fef09bac4ec76473eee8f1f",
+      "sha256": "d99722ffe344e17428afef73908f84eab35b3863aac3dbd467acec2fe16ff2a9",
       "size": 60418,
       "permissions": {
         "network": [
@@ -342,7 +342,7 @@
       "minAppVersion": "0.1.8",
       "license": "Proprietary",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-qingting-v1.7.0.zip",
-      "sha256": "c425a8663964fff2c568194ad396af41179cb65782028cc2703902294a25c593",
+      "sha256": "77cc4a23a882075f8a8cffe11b58f881015d5830c42088197b47405d492b112f",
       "size": 21141,
       "permissions": {
         "network": [
@@ -375,7 +375,7 @@
       "minAppVersion": "0.1.20",
       "license": "Proprietary",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-missevan-v1.1.1.zip",
-      "sha256": "cd7a801b03e2f209564150a3e4945794f2c9d72953ea1aab659f33dab476d3b9",
+      "sha256": "34c1e59f01d92b38fb87707e318cb485850c1b192970971879811e328c86f82f",
       "size": 11289,
       "permissions": {
         "network": [
@@ -399,7 +399,7 @@
       "minAppVersion": "0.1.20",
       "license": "MIT",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-tingbook-v1.2.0.zip",
-      "sha256": "922d57e8f12c47dd65e4752a5a96a0f6a0d10287dcb7da8d8658657d2b520530",
+      "sha256": "18332930fc0fd7db523ab1c298e77e627aac524cffb68612aa59aaa6cfd9ec9d",
       "size": 28708,
       "permissions": {
         "network": [
@@ -420,7 +420,7 @@
       "minAppVersion": "0.1.20",
       "license": "Proprietary",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-lrts-v1.2.0.zip",
-      "sha256": "fb1738a0ea68c7d6ffc54a380fb744e47e3b5f37a1e7648f1bcf2eeb54ea8fa9",
+      "sha256": "0f80df9054e5e26c2cbda9931c4c22c0c379fc4d8c9428ab37c60ce35c168668",
       "size": 416409,
       "permissions": {
         "network": [
@@ -447,7 +447,7 @@
       "minAppVersion": "0.1.8",
       "license": "MIT",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-overcast-v0.1.0.zip",
-      "sha256": "9f6d1e9606814783d68a429e204267413d8d10402fd31f168112c1d890705c33",
+      "sha256": "7685e893bb3f318d2631d930993e32151706805f8b55716428a43ded021b5082",
       "size": 38881,
       "permissions": {
         "network": [
@@ -465,7 +465,7 @@
       "minAppVersion": "0.1.21",
       "license": "MIT",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-pocketcasts-v0.1.2.zip",
-      "sha256": "61da949d12627e5311739460b7fd5b1ab64cae905d24b3aae857e74c8323b951",
+      "sha256": "d0b4d90e5fcafc27d22ce16bb8de7c9c3af1729ac9498b829b9d0ed760e9bd2f",
       "size": 979071,
       "permissions": {
         "network": [
@@ -495,7 +495,7 @@
       "minAppVersion": "0.1.8",
       "license": "Proprietary",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-radio-v0.1.0.zip",
-      "sha256": "2165fbf7e7f322b9bfb262ded8d2007e0f4bb79a436fb9c3dd2997c5cda388cb",
+      "sha256": "53ea850cb8355c89bf4688637d1e0cae79a6602c03c95a32b512cd16595e3ba1",
       "size": 3763840,
       "permissions": {
         "network": [
