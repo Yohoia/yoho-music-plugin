@@ -14,6 +14,8 @@
 
 ZIP 根目录直接是 `plugin.json` 与入口文件，不需要再解压套一层目录。`index.json` 中的 `downloadUrl` 指向同一份文件，供自动化或后续版本的插件市场使用。
 
+> 本仓库是多插件仓库，一个 Release 里放 19 个 ZIP。请按单个插件下载后「从 ZIP 安装」；若把仓库地址填进「从仓库安装」，应用只会取其中一个资产，无法指定要装哪个。
+
 ## 插件列表
 
 按常用程度排序。分类为 `domestic`（国内音乐平台）、`global`（海外音乐平台）、`podcast`（播客 / 电台 / 听书）。
@@ -43,6 +45,9 @@ ZIP 根目录直接是 `plugin.json` 与入口文件，不需要再解压套一�
 部分插件需要本机工具：哔哩哔哩、蜻蜓 FM、Pocket Casts 的 HE-AAC 转码需要 `ffmpeg`；YouTube Music 需要 `ffmpeg`、`yt-dlp` 与 `deno`／`node`／`bun` 之一；Spotify 需要 `ffmpeg`、`yt-dlp` 与同一组 JS 运行时。首次用到时应用会请求进程授权，拒绝后仅对应播放能力不可用。
 
 ## index.json
+
+- Raw：<https://raw.githubusercontent.com/Yohoia/yoho-music-plugin/main/index.json>
+- jsDelivr：<https://cdn.jsdelivr.net/gh/Yohoia/yoho-music-plugin@main/index.json>
 
 ```jsonc
 {
