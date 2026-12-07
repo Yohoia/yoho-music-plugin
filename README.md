@@ -88,7 +88,9 @@ ZIP 根目录直接是 `plugin.json` 与入口文件，不需要再解压套一�
 node scripts/build-registry.mjs
 ```
 
-它会扫描根目录下所有 `yoho-*/plugin.json`，为每个插件生成 `dist/<id>-v<version>.zip`（根目录直接包含 `plugin.json` 与入口文件，不含 `.git`、`.github`、`node_modules`、`.DS_Store` 与嵌套 ZIP），并重写 `index.json`。打包是确定性的：文件按文件名排序、时间戳统一为 `SOURCE_DATE_EPOCH`，同一份源码重复构建得到相同字节与相同 `sha256`。
+它会扫描根目录下所有 `yoho-*/plugin.json`，为每个插件生成 `dist/<id>-v<version>.zip`（根目录直接包含 `plugin.json` 与入口文件，不含 `.git`、`.github`、`node_modules`、`.DS_Store` 与嵌套 ZIP），并重写 `index.json`。打包是确定性的：文件按名排序、时间戳统一，同一平台重复构建得到相同字节与相同 `sha256`。
+
+不同平台的 `zip` 会写入各自的头字段，压缩内容相同但字节与 `sha256` 可能不同。因此**官方 Release 与 `index.json` 以 CI（Linux）构建为准**：本地构建用于打包预览与校验，双方不一致时工作流会在发布时重新生成并提交 `index.json`，索引与资产始终对应。
 
 可选参数：
 
@@ -109,10 +111,11 @@ node scripts/build-registry.mjs --verify   # 校验 index.json 与 dist/ 内的 
 2. 若 `index.json` 有变化，提交回 `main`；
 3. 创建或更新 Release，上传全部 ZIP，并删除本次构建中已不存在的旧资产。
 
-手动发布同样的流程：
+日常发布只需推送改动，让工作流完成打包与索引；也可在 Actions 页手动触发。确实需要在本机直接发版时，用下面的命令，并让 `index.json` 与上传的 ZIP 出自同一次构建：
 
 ```sh
-node scripts/build-registry.mjs
+node scripts/build-registry.mjs --notes release-notes.md
+node scripts/build-registry.mjs --verify
 git add -A && git commit -m "chore: rebuild registry"
 git push
 gh release create plugins-v1 dist/*.zip --repo Yohoia/yoho-music-plugin \
