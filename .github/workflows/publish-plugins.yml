@@ -1,0 +1,98 @@
+name: Publish plugins
+
+# Packs every yoho-*/ plugin into a Release and keeps index.json in step.
+# Pushes to main that touch a plugin, the build script, the inventory or the
+# index run it automatically; the Actions page can also run it by hand with
+# another tag. A commit it makes itself carries GITHUB_TOKEN, which GitHub
+# does not start another run from, so it settles after one pass.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'yoho-*/**'
+      - 'scripts/build-registry.mjs'
+      - 'PLUGINS-INVENTORY.md'
+      - 'README.md'
+      - 'index.json'
+      - '.github/workflows/publish-plugins.yml'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to publish (a rolling tag, e.g. plugins-v1)'
+        required: false
+        default: 'plugins-v1'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-plugins
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ github.event.inputs.release_tag || 'plugins-v1' }}
+
+jobs:
+  publish:
+    name: Build and publish plugins
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build archives and index.json
+        run: node scripts/build-registry.mjs --release-tag "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+
+      - name: Verify index.json against the archives
+        run: node scripts/build-registry.mjs --verify
+
+      - name: Commit index.json
+        run: |
+          if git diff --quiet -- index.json; then
+            echo "index.json is unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "chore: update index.json for $RELEASE_TAG"
+          git push || { git pull --rebase --autostash && git push; }
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title="Yoho Music Plugins ${RELEASE_TAG#plugins-}"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            # A version removed from the tree leaves its asset behind otherwise.
+            gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' > "$RUNNER_TEMP/assets.txt"
+            while IFS= read -r name; do
+              [ -n "$name" ] || continue
+              if [ ! -f "dist/$name" ]; then
+                echo "removing stale asset $name"
+                gh release delete-asset "$RELEASE_TAG" "$name" --yes
+              fi
+            done < "$RUNNER_TEMP/assets.txt"
+            gh release upload "$RELEASE_TAG" dist/*.zip --clobber
+            gh release edit "$RELEASE_TAG" --title "$title" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$RELEASE_TAG" dist/*.zip --title "$title" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+
+      - name: Summarize
+        run: |
+          {
+            echo "### Yoho Music Plugins $RELEASE_TAG"
+            echo
+            echo "Published $(ls -1 dist/*.zip | wc -l | tr -d ' ') plugin archives to the [\`$RELEASE_TAG\` release](https://github.com/${{ github.repository }}/releases/tag/$RELEASE_TAG)."
+            echo
+            echo "\`index.json\` was built and checked against every archive's SHA-256."
+          } >> "$GITHUB_STEP_SUMMARY"
