@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "releaseTag": "plugins-v1",
-  "updatedAt": "2026-12-07T16:19:14.014Z",
+  "updatedAt": "2026-12-15T17:22:00.759Z",
   "plugins": [
     {
       "id": "yoho-netease",
@@ -12,8 +12,8 @@
       "minAppVersion": "0.1.21",
       "license": "AGPL-3.0-only",
       "downloadUrl": "https://github.com/Yohoia/yoho-music-plugin/releases/download/plugins-v1/yoho-netease-v0.1.14.zip",
-      "sha256": "52728512b04901f8e3e415a551dcf7a0d645372fe9fbddac3806dca30598371c",
-      "size": 48196,
+      "sha256": "313c5a570d4fff22f96cff3eacd742476ea0da4a07063fd797390862874d92ed",
+      "size": 49011,
       "permissions": {
         "network": [
           "music.163.com",
