@@ -144,12 +144,41 @@ test("search preserves order, pages, and uses the account's detail privileges", 
   assert.equal(result.more, true);
 });
 
-// A playlist can contain only a preview of the actual track list.
+// Playlist details should resolve tracks beyond the preview without repeating IDs.
 test("playlist resolves trackIds beyond the preview and retains their order", async () => {
   const { plugin } = await setup(async (url) => url.includes("playlist/detail")
-    ? response({ code: 200, playlist: { id: 9, name: "List", trackCount: 3, tracks: [song(3)], trackIds: [{ id: 3 }, { id: 2 }, { id: 1 }] } })
+    ? response({ code: 200, playlist: { id: 9, name: "List", trackCount: 4, tracks: [song(3)], trackIds: [{ id: 3 }, { id: 2 }, { id: "3" }, { id: 1 }] } })
     : response({ code: 200, songs: [song(1), song(2), song(3)], privileges: [] }));
   assert.deepEqual((await plugin.playlist({ id: "9" })).tracks.map((t) => t.id), ["3", "2", "1"]);
+});
+
+// Overlapping search and episode pages must skip duplicates without losing the next raw offset.
+test("search and podcast episode pages keep unique results and advance the raw offset", async () => {
+  for (const kind of ["search", "episodes"]) {
+    const offsets = [];
+    const { plugin } = await setup(async url => {
+      if (url.includes("/djradio/v2/get")) return response({ code: 200, data: { id: 8 } });
+      const offset = Number(new URL(url).searchParams.get("offset"));
+      offsets.push(offset);
+      const ids = { 0: [1, "1", 2], 3: [2, 1], 5: [2, 3] }[offset];
+      assert.ok(ids, `unexpected raw offset ${offset}`);
+      if (kind === "search") {
+        return response({ code: 200, result: { playlists: ids.map(id => ({ id })), playlistCount: 7 } });
+      }
+      return response({ code: 200, programs: ids.map(id => ({ id })), more: offset < 5 });
+    });
+    const load = offset => kind === "search"
+      ? plugin.search({ query: "music", kind: "playlists", offset })
+      : plugin.show({ id: "8", offset });
+    const ids = page => (page.playlists || page.episodes).map(item => item.id.replace("program:", ""));
+    const first = await load(0);
+    assert.deepEqual(ids(first), ["1", "2"]);
+    assert.equal(first.more, true);
+    const second = await load(ids(first).length);
+    assert.deepEqual(ids(second), ["3"]);
+    assert.equal(second.more, false);
+    assert.deepEqual(offsets, [0, 3, 5]);
+  }
 });
 
 // Previews and missing authorization must not be represented as full playback.
@@ -238,7 +267,7 @@ test("search and liked keep missing IDs across partial and empty detail pages", 
           return response({ code: 200, result: { songs: all.slice(offset, offset + 30).map(song), songCount: 60 } });
         }
         const { path, data } = decode(init.body);
-        if (path === "/api/song/like/get") return response({ code: 200, ids: all });
+        if (path === "/api/song/like/get") return response({ code: 200, ids: [all[0], String(all[0]), ...all.slice(1)] });
         assert.equal(path, "/api/v3/song/detail");
         const ids = JSON.parse(data.c).map(x => x.id);
         const present = ids.filter(id => missingAll ? id > 30 : id !== 1);
@@ -369,6 +398,24 @@ test("guests can discover entries but private recommendations ask for sign-in", 
   for (const page of ["daily", "radar", "recommendations"]) await assert.rejects(plugin.browse({ page }), { code: "signIn" });
   await assert.rejects(plugin.stationNext({ id: "DEFAULT" }), { code: "signIn" });
   assert.equal(calls, 1);
+});
+
+// The recommendation endpoints can return the radar already linked directly on Home.
+test("discovery lists the dedicated radar only once and keeps distinct playlists with the same name", async () => {
+  const radar = { id: 3136952023, name: "私人雷达" };
+  const related = { id: 2829883282, name: radar.name };
+  const entries = [radar, related, { ...related, id: String(related.id) }, { id: 9, name: "Another mix" }];
+  const { plugin } = await setup(async url => {
+    if (url.includes("account/get")) return response({ code: 200, profile: { userId: 8 } });
+    if (url.includes("recommend/resource")) return response({ code: 200, recommend: entries });
+    return response({ code: 200, result: entries });
+  }, { cookies: { MUSIC_U: "synthetic-session" }, profile: null });
+  const home = await plugin.home();
+  assert.equal(home.sections.flatMap(section => section.links || []).filter(link => link.page === "radar").length, 1);
+  const lists = [home, await plugin.browse({ page: "recommendations" }), await plugin.browse({ page: "discovery" })];
+  for (const page of lists) {
+    assert.deepEqual(page.sections.flatMap(section => section.playlists || []).map(item => item.id), ["2829883282", "9"]);
+  }
 });
 
 // Daily songs and each FM mode use their own endpoint and account-aware details.
@@ -669,22 +716,6 @@ test("late liked-list reads cannot overwrite a successful like or unlike", async
   }
 });
 
-test("cloud pages preserve private tracks without public detail lookup", async () => {
-  const offsets = [];
-  const { plugin } = await setup(async (url) => {
-    if (url.includes('account/get')) return response({ code: 200, profile: { userId: 8, nickname: 'Fixture' } });
-    assert.ok(url.includes('/api/v1/cloud/get'));
-    const offset=Number(new URL(url).searchParams.get('offset'));offsets.push(offset);
-    return response({code:200,data:[{songId:101+offset,songName:'Private',simpleSong:{id:101+offset,fee:1,ar:[],al:{}}}],hasMore:offset===0});
-  },{cookies:{MUSIC_U:'synthetic-session'},profile:null});
-  const first=await plugin.browse({page:'cloud:0'});
-  assert.equal(first.sections[0].tracks[0].id,'101');
-  assert.equal(first.sections[0].tracks[0].unavailable,false);
-  assert.equal(first.sections[0].morePage,'cloud:1');
-  assert.equal((await plugin.browse({page:'cloud:1'})).sections[0].morePage,'');
-  assert.deepEqual(offsets,[0,1]);
-});
-
 test("weekly and all-time records use distinct server types and retain rank order", async () => {
   const types=[];
   const {plugin}=await setup(async url=>{
@@ -723,11 +754,11 @@ test("stream accepts supported AAC containers but still rejects trials", async (
   }
 });
 
-test("cloud and records require login and reject missing list payloads", async()=>{
+test("records require login and reject missing list payloads", async()=>{
  const {plugin:guest}=await setup(async()=>{throw Error('unexpected guest request');});
- for(const page of ['cloud:0','record:week','record:all'])await assert.rejects(guest.browse({page}),{code:'signIn'});
+ for(const page of ['record:week','record:all'])await assert.rejects(guest.browse({page}),{code:'signIn'});
  const {plugin}=await setup(async url=>response(url.includes('account/get')?{code:200,profile:{userId:8,nickname:'Fixture'}}:{code:200}),{cookies:{MUSIC_U:'synthetic-session'},profile:null});
- for(const page of ['cloud:0','record:week','record:all'])await assert.rejects(plugin.browse({page}),/未返回有效/);
+ for(const page of ['record:week','record:all'])await assert.rejects(plugin.browse({page}),/未返回有效/);
 });
 
 // A non-JSON server response is different from failure to connect; neither may expose its contents.

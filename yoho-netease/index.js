@@ -36,6 +36,7 @@ let discoveryCovers = null;
 let heartState = null;
 let pendingHeart = null;
 let commentSnapshot = null;
+const listPages = new Map();
 
 function currentSession() {
   if (!session) session = host.storage.get("session") || { cookies: {}, profile: null };
@@ -58,6 +59,50 @@ function idOf(value) {
 
 function pageOffset(value) {
   return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+}
+
+function uniqueByID(items, seen = new Set()) {
+  return items.filter(item => {
+    const id = String(item.id ?? "");
+    if (!id) return true;
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
+// The host advances by the number displayed. Keep that offset separate from
+// NetEase's raw offset so a repeated item or page does not hide later results.
+async function uniquePage(key, offset, read, resolve) {
+  const activeSession = currentSession();
+  const generation = epoch;
+  const cached = listPages.get(key);
+  const previous = offset > 0 && cached?.session === activeSession && cached.generation === generation ? cached : null;
+  if (previous?.offset === offset) return previous.result;
+  const continuation = previous?.nextOffset === offset ? previous : null;
+  const seen = new Set(continuation?.seen);
+  let rawOffset = continuation?.rawOffset ?? offset;
+  let items = [];
+  let more = true;
+  for (let pages = 0; more && !items.length; pages++) {
+    if (pages === 8) throw new Error("网易云未返回新的列表条目，请稍后重试");
+    const batch = await read(rawOffset);
+    if (batch.more && !batch.items.length) throw new Error("网易云未返回完整的列表，请稍后重试");
+    items = uniqueByID(batch.items, seen);
+    rawOffset += batch.items.length;
+    more = batch.more;
+  }
+  const result = { items: await resolve(items), more };
+  checkAccountSession(activeSession, generation);
+  if (listPages.get(key) === cached) {
+    listPages.delete(key);
+    listPages.set(key, {
+      offset, nextOffset: offset + items.length, rawOffset, seen, result,
+      session: activeSession, generation,
+    });
+    if (listPages.size > 64) listPages.delete(listPages.keys().next().value);
+  }
+  return result;
 }
 
 function secureURL(value) {
@@ -127,6 +172,7 @@ function clearSession() {
   pendingStreams.clear();
   heartState = null;
   pendingHeart = null;
+  listPages.clear();
   host.storage.remove("session");
 }
 
@@ -332,6 +378,10 @@ async function songDetails(ids, originals = [], options = {}) {
   });
 }
 
+async function resolvedTracks(songs) {
+  return (await songDetails(songs.map(song => song.id), songs)).map(toTrack);
+}
+
 async function profileFor(activeSession) {
   const data = await request("/api/nuser/account/get", {}, { session: activeSession });
   const profile = activeSession.cookies.MUSIC_U ? data.profile : null;
@@ -417,17 +467,23 @@ export async function search({ query, kind = "tracks", offset = 0 }) {
   if (!type) throw fail("unsupported", "支持歌曲、专辑、歌手、歌单和播客搜索");
   const text = String(query || "").trim();
   if (!text) return { [kind]: [], more: false };
-  offset = pageOffset(offset);
-  const data = await request("/api/cloudsearch/pc", { s: text, type: type[0], limit: PAGE_SIZE, offset, total: "true" });
-  const result = data.result || {};
-  const items = result[type[1]] || [];
-  const records = kind === "tracks" ? await songDetails(items.map((song) => song.id), items) : items;
-  return { [kind]: records.map(type[3]), more: items.length > 0 && offset + items.length < (result[type[2]] || 0) };
+  const page = await uniquePage(`search:${kind}:${text}`, pageOffset(offset), async rawOffset => {
+    const data = await request("/api/cloudsearch/pc", { s: text, type: type[0], limit: PAGE_SIZE, offset: rawOffset, total: "true" });
+    const result = data.result || {};
+    const items = result[type[1]] || [];
+    return { items, more: items.length > 0 && rawOffset + items.length < (result[type[2]] || 0) };
+  }, kind === "tracks" ? resolvedTracks : items => items.map(type[3]));
+  return { [kind]: page.items, more: page.more };
+}
+
+function recommendedPlaylists(items) {
+  // Home already gives this exact playlist a dedicated entry.
+  return uniqueByID(items.filter(item => String(item.id) !== PRIVATE_RADAR)).map(toPlaylist);
 }
 
 async function discoveryPlaylists() {
   const data = await request("/api/personalized/playlist", { limit: 24 });
-  const playlists = (data.result || []).map(toPlaylist);
+  const playlists = recommendedPlaylists(data.result || []);
   // Decorative artwork for navigation, not a preview of private recommendations.
   discoveryCovers = playlists.map(item => item.imageUrl).filter(Boolean);
   return playlists;
@@ -459,7 +515,6 @@ export async function home() {
       { title: "我的音乐", links: [
         { title: "最近一周", subtitle: "听歌排行", page: "record:week" },
         { title: "所有时间", subtitle: "听歌排行", page: "record:all" },
-        { title: "音乐云盘", subtitle: "我的云盘歌曲", page: "cloud:0" },
       ] },
       { title: "为你推荐", links: [
         { title: "每日推荐", subtitle: "每天更新，为你推荐好音乐", page: "daily", imageUrl: discoveryCover(0) },
@@ -473,28 +528,14 @@ export async function home() {
 }
 
 export async function browse({ page }) {
-  if (/^cloud:\d+$/.test(page)) {
-    await requireAccount();
-    const offset = pageOffset(Number(page.slice(6)));
-    const data = await request("/api/v1/cloud/get", { limit: PAGE_SIZE, offset }, { keepSession: true });
-    if (!Array.isArray(data.data)) throw new Error("网易云未返回有效的云盘列表");
-    const tracks = data.data.map(item => {
-      // Private cloud songs may not exist in the public detail catalogue.
-      const song = item.simpleSong || {};
-      const track = toTrack({ ...song, id: item.songId, name: item.songName || song.name });
-      if (!song.privilege) track.unavailable = false; // Stream still enforces access/trial checks.
-      return track;
-    });
-    if (data.hasMore && !tracks.length) throw new Error("网易云未返回完整的云盘列表");
-    return { title: "音乐云盘", sections: [{ tracks, empty: "云盘暂无歌曲", morePage: data.hasMore ? `cloud:${offset + tracks.length}` : "" }] };
-  }
   if (page === "record:week" || page === "record:all") {
     const profile = await requireAccount();
     const week = page === "record:week";
     const data = await request("/api/v1/play/record", { uid: profile.id, type: week ? 1 : 0 }, { keepSession: true });
     const entries = data[week ? "weekData" : "allData"];
     if (!Array.isArray(entries)) throw new Error("网易云未返回有效的听歌排行");
-    return { title: week ? "最近一周 · 听歌排行" : "所有时间 · 听歌排行", sections: [{ tracks: entries.filter(item => item.song?.id).map(item => toTrack(item.song)), empty: "暂无听歌记录" }] };
+    const songs = entries.flatMap(item => item.song?.id ? [item.song] : []);
+    return { title: week ? "最近一周 · 听歌排行" : "所有时间 · 听歌排行", sections: [{ tracks: uniqueByID(songs).map(toTrack), empty: "暂无听歌记录" }] };
   }
   if (page === "discovery") {
     return { title: "推荐歌单", sections: [{ playlists: await discoveryPlaylists(), empty: "暂时没有推荐歌单" }] };
@@ -510,16 +551,16 @@ export async function browse({ page }) {
     await requireAccount();
     const data = await request("/api/v3/discovery/recommend/songs");
     const songs = data.data?.dailySongs || [];
-    return { title: "每日推荐", sections: [{ tracks: (await songDetails(songs.map(song => song.id), songs)).map(toTrack) }] };
+    return { title: "每日推荐", sections: [{ tracks: await resolvedTracks(uniqueByID(songs)) }] };
   }
   if (page === "recommendations") {
     await requireAccount();
     const data = await request("/api/v1/discovery/recommend/resource");
-    return { title: "个性化歌单", sections: [{ playlists: (data.recommend || []).map(toPlaylist) }] };
+    return { title: "个性化歌单", sections: [{ playlists: recommendedPlaylists(data.recommend || []), empty: "暂时没有个性化歌单" }] };
   }
   if (page !== "charts") throw fail("unsupported", "没有这个页面");
   const data = await request("/api/toplist/detail");
-  return { title: "排行榜", sections: [{ playlists: (data.list || []).map(toPlaylist) }] };
+  return { title: "排行榜", sections: [{ playlists: uniqueByID(data.list || []).map(toPlaylist) }] };
 }
 
 export async function playlists() {
@@ -530,13 +571,14 @@ export async function playlists() {
   checkAccountSession(activeSession, generation);
   // Return all pages instead of silently dropping subscriptions after 200.
   const result = [];
+  const seen = new Set();
   for (let offset = 0; ; offset += 200) {
     const data = await request("/api/user/playlist", { uid: profile.id, limit: 200, offset }, {
       session: activeSession, keepSession: true,
     });
     checkAccountSession(activeSession, generation);
     const items = data.playlist || [];
-    result.push(...items.map(toPlaylist));
+    result.push(...uniqueByID(items, seen).map(toPlaylist));
     if (!data.more || items.length < 200) return result;
     if (offset >= 1800) throw new Error("账号歌单超过首版支持的 2000 个，暂时无法完整加载");
   }
@@ -546,7 +588,7 @@ export async function playlist({ id }) {
   const data = await request("/api/v6/playlist/detail", { id: idOf(id), n: PLAYLIST_LIMIT });
   if (!data.playlist) throw fail("unavailable", "歌单不存在或当前账号无权访问");
   const source = data.playlist;
-  const ids = (source.trackIds || source.tracks || []).slice(0, PLAYLIST_LIMIT).map((track) => track.id);
+  const ids = uniqueByID(source.trackIds || source.tracks || []).slice(0, PLAYLIST_LIMIT).map(track => track.id);
   const result = toPlaylist(source);
   result.tracks = (await songDetails(ids, source.tracks || [])).map(toTrack);
   if (source.trackCount > PLAYLIST_LIMIT) {
@@ -592,23 +634,27 @@ export async function shows() {
 
 export async function show({ id, offset = 0 }) {
   id = idOf(id);
-  offset = pageOffset(offset);
-  const [detail, programs] = await Promise.all([
-    request("/api/djradio/v2/get", { id }, { keepSession: true }),
-    request("/api/dj/program/byradio", { radioId: id, limit: PAGE_SIZE, offset, asc: "false" }, { keepSession: true }),
+  const detail = request("/api/djradio/v2/get", { id }, { keepSession: true }).then(data => {
+    if (!data.data || String(data.data.id) !== id) throw fail("unavailable", "播客不存在或当前账号无权访问");
+    return data.data;
+  });
+  const [record, page] = await Promise.all([
+    detail,
+    uniquePage(`show:${id}`, pageOffset(offset), async rawOffset => {
+      const data = await request("/api/dj/program/byradio", { radioId: id, limit: PAGE_SIZE, offset: rawOffset, asc: "false" }, { keepSession: true });
+      return { items: data.programs || [], more: !!data.more };
+    }, async items => {
+      const show = await detail;
+      return items.map(program => toEpisode(program, show));
+    }),
   ]);
-  if (!detail.data || String(detail.data.id) !== id) throw fail("unavailable", "播客不存在或当前账号无权访问");
-  return {
-    show: toShow(detail.data),
-    episodes: (programs.programs || []).map(program => toEpisode(program, detail.data)),
-    more: !!programs.more,
-  };
+  return { show: toShow(record), episodes: page.items, more: page.more };
 }
 
 export async function album({ id }) {
   const data = await request(`/api/v1/album/${idOf(id)}`);
   if (!data.album) throw fail("unavailable", "专辑不可用");
-  return { album: toAlbum(data.album), tracks: (await songDetails((data.songs || []).map((song) => song.id), data.songs || [])).map(toTrack) };
+  return { album: toAlbum(data.album), tracks: await resolvedTracks(uniqueByID(data.songs || [])) };
 }
 
 async function artistAlbums(id) {
@@ -637,7 +683,7 @@ export async function artist({ id }) {
   if (!detail.artist) throw fail("unavailable", "歌手不可用");
   return {
     artist: toArtist(detail.artist), albums,
-    tracks: (await songDetails((detail.hotSongs || []).map((song) => song.id), detail.hotSongs || [])).map(toTrack),
+    tracks: await resolvedTracks(uniqueByID(detail.hotSongs || [])),
   };
 }
 
@@ -651,7 +697,7 @@ async function likedIDs() {
   const data = await eapi("/api/song/like/get", { uid: profile.id }, { session: activeSession, keepSession: true });
   checkAccountSession(activeSession, generation);
   if (revision !== likedRevision) throw new Error("喜欢状态已更新，请重试");
-  const ids = (data.ids || []).map(String);
+  const ids = [...new Set((data.ids || []).map(String))];
   likedCache = { uid: profile.id, ids, at: Date.now() };
   return ids;
 }
@@ -1103,5 +1149,5 @@ export async function stationNext({ id }) {
       throw fail("unavailable", "网易云的「个性化服务」已关闭。请在官方 App 的「设置 → 消息和隐私 → 个性化服务」中开启后重试。");
     }
   }
-  return (await songDetails(songs.map(song => song.id), songs)).map(toTrack);
+  return resolvedTracks(uniqueByID(songs));
 }
